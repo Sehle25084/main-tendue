@@ -15,19 +15,20 @@ Ouvrir http://localhost:5173
 
 ### Mode démo vs Supabase
 
-- **Sans configuration**, l'app démarre en **mode démo** : un bandeau l'indique, et les données d'exemple restent dans le navigateur (localStorage). Deux comptes démo sont proposés sur la page de connexion, pour tester le parcours en moins d'une minute.
+- **Par défaut**, l'app se connecte au projet Supabase public de Main Tendue (URL et clé *anon* dans `src/lib/api.js`, protégées par RLS).
+- **Hors ligne**, `VITE_DEMO=1 npm run dev` lance le **mode démo** : un bandeau l'indique, et les données d'exemple restent dans le navigateur (localStorage). Deux comptes démo sont proposés sur la page de connexion.
 - **Avec Supabase :**
   1. Créer un projet sur https://supabase.com
   2. Ouvrir **SQL Editor**, coller puis exécuter [`supabase/schema.sql`](supabase/schema.sql)
-  3. Copier `.env.example` vers `.env` et renseigner `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (Project Settings → API).
+  3. Pour utiliser un autre projet : copier `.env.example` vers `.env` et renseigner `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (Project Settings → API).
      Seule la clé **anon** (publique) va dans le frontend. Ne jamais y mettre la clé `service_role`.
   4. (Facultatif pour la démo) Authentication → Providers → Email : désactiver « Confirm email » pour se connecter dès l'inscription.
-  5. Relancer `npm run dev`. Le bandeau démo disparaît.
+  5. Relancer `npm run dev`.
 
 ## Déploiement (Vercel)
 
 1. Importer le dépôt GitHub dans Vercel (préréglage **Vite** ; `vercel.json` gère les routes de l’application).
-2. Ajouter deux variables d’environnement : `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (clé publique *anon* uniquement, jamais `service_role`).
+2. Aucune variable n’est nécessaire (configuration publique intégrée). Pour un autre projet : `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (clé publique *anon* uniquement, jamais `service_role`).
 3. Chaque push sur `main` redéploie automatiquement le site.
 
 ## Parcours à tester (jury)

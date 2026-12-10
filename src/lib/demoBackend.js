@@ -1,5 +1,5 @@
 // Local demo backend: same API as the Supabase backend, stored in this browser only.
-// Used automatically when VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are not set.
+// Used when VITE_DEMO=1 (offline demo with local data).
 // All data here is example data and is clearly labelled as such in the UI.
 
 const KEY = 'maintendue-demo-v3'
