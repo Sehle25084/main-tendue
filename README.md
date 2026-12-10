@@ -33,7 +33,7 @@ Ouvrir http://localhost:5173
 5. Le créateur d'une initiative ouvre sa page → **Accepter** / **Valider** les participants
 6. Le participant validé reçoit **+50 points** et le badge *Premier pas*, puis apparaît dans le **Classement**
 
-Les initiatives publiées par « Compte démo · Main Tendue » sont des exemples, signalés comme tels dans leur description (`scripts/seed-demo.mjs`). Les membres « · exemple » du classement viennent de `scripts/seed-demo-members.mjs`.
+Les initiatives publiées par « Compte démo · Main Tendue » sont des exemples, signalés comme tels dans leur description (`scripts/seed-demo.mjs`). Les membres « · exemple » du classement viennent de `scripts/seed-demo-members.mjs`. Les actions terminées avec photos avant / après (photos d’illustration Pexels) viennent de `scripts/seed-demo-results.mjs`.
 
 ## Modèle de données
 
