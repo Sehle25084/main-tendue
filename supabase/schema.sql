@@ -28,9 +28,12 @@ create table if not exists public.initiatives (
   max_participants   integer not null check (max_participants between 1 and 1000),
   registration_mode  text not null default 'auto' check (registration_mode in ('auto', 'approval')),
   participants_count integer not null default 0,
-  result_photos      text[] not null default '{}',
+  before_photos      text[] not null default '{}', -- "avant" photos
+  result_photos      text[] not null default '{}', -- "après" photos
   created_at         timestamptz not null default now()
 );
+
+alter table public.initiatives add column if not exists before_photos text[] not null default '{}';
 
 -- pending   : waiting for organizer approval
 -- confirmed : registered (place taken)
@@ -210,7 +213,7 @@ create policy "initiatives update own" on public.initiatives for update using (o
 drop policy if exists "initiatives delete own" on public.initiatives;
 create policy "initiatives delete own" on public.initiatives for delete using (organizer_id = auth.uid());
 revoke update on public.initiatives from anon, authenticated;
-grant update (title, description, category, image_url, location, date, max_participants, registration_mode, result_photos)
+grant update (title, description, category, image_url, location, date, max_participants, registration_mode, before_photos, result_photos)
   on public.initiatives to authenticated;
 
 -- registrations: visible to the volunteer and to the organizer; writes only through RPCs

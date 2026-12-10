@@ -9,10 +9,12 @@ export default function Home() {
   const { profile } = useAuth()
   const [stats, setStats] = useState(null)
   const [items, setItems] = useState(null)
+  const [done, setDone] = useState([])
 
   useEffect(() => {
     api.stats().then(setStats).catch(() => setStats({ initiatives: 0, members: 0, validated: 0 }))
     api.listInitiatives({ limit: 6 }).then(setItems).catch(() => setItems([]))
+    api.listInitiatives({ when: 'past', limit: 3 }).then(setDone).catch(() => setDone([]))
   }, [])
 
   return (
@@ -56,6 +58,19 @@ export default function Home() {
             <Empty title="Aucune initiative pour l’instant">Soyez le premier à en publier une.</Empty>
           )}
         </section>
+
+        {done.length > 0 && (
+          <section className="section">
+            <div className="section-head">
+              <div>
+                <h2>Avant / Après</h2>
+                <p>Des actions terminées, et leur impact en images.</p>
+              </div>
+              <Link to="/initiatives?vue=terminees" className="link-more">Toutes les actions terminées <ArrowRight size={15} /></Link>
+            </div>
+            <div className="grid">{done.map((i) => <InitiativeCard key={i.id} ini={i} />)}</div>
+          </section>
+        )}
 
         <section className="section" style={{ marginBottom: 80 }}>
           <div className="section-head"><h2>Comment ça marche</h2></div>

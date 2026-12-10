@@ -4,7 +4,7 @@ import { ArrowLeft, Calendar, MapPin, Users, UserCheck, ImagePlus } from 'lucide
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { coverFor, fmtDateTime } from '../lib/constants'
-import { Avatar, CategoryChip, Empty, StatusChip, Trust, useToast } from '../components/ui'
+import { Avatar, BeforeAfter, CategoryChip, Empty, StatusChip, Trust, useToast } from '../components/ui'
 
 export default function InitiativeDetail() {
   const { id } = useParams()
@@ -49,14 +49,14 @@ export default function InitiativeDetail() {
     } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
 
-  async function addPhoto(e) {
+  async function addPhoto(e, kind) {
     const file = e.target.files?.[0]
     if (!file) return
     setBusy(true); setError('')
     try {
       const url = await api.uploadImage(file)
-      await api.addResultPhoto(id, url)
-      toast('Photo ajoutée')
+      await api.addPhoto(id, url, kind)
+      toast(kind === 'before' ? 'Photo « avant » ajoutée' : 'Photo « après » ajoutée')
       await load()
     } catch (err) { setError(err.message) } finally { setBusy(false); e.target.value = '' }
   }
@@ -67,6 +67,8 @@ export default function InitiativeDetail() {
   const full = ini.participants_count >= ini.max_participants
   const past = new Date(ini.date) < new Date()
   const left = ini.max_participants - ini.participants_count
+  const before = ini.before_photos ?? []
+  const after = ini.result_photos ?? []
 
   return (
     <div className="container page">
@@ -79,21 +81,38 @@ export default function InitiativeDetail() {
           <h1>{ini.title}</h1>
           <p className="desc">{ini.description}</p>
 
-          {(ini.result_photos?.length > 0 || isOwner) && (
+          {(before.length > 0 || after.length > 0 || isOwner) && (
             <section className="section" style={{ marginTop: 44 }}>
               <div className="section-head" style={{ marginBottom: 0 }}>
-                <h2 style={{ fontSize: 24 }}>Résultats</h2>
+                <div>
+                  <h2 style={{ fontSize: 24 }}>Avant / Après</h2>
+                  <p>{before[0] && after[0] ? 'Faites glisser pour comparer.' : 'Montrez l’impact de l’action en images.'}</p>
+                </div>
                 {isOwner && (
-                  <label className="btn btn-sm" style={{ cursor: 'pointer' }}>
-                    <ImagePlus size={15} /> Ajouter une photo
-                    <input type="file" accept="image/*" hidden onChange={addPhoto} disabled={busy} />
-                  </label>
+                  <div className="actions">
+                    <label className="btn btn-sm" style={{ cursor: 'pointer' }}>
+                      <ImagePlus size={15} /> Avant
+                      <input type="file" accept="image/*" hidden onChange={(e) => addPhoto(e, 'before')} disabled={busy} />
+                    </label>
+                    <label className="btn btn-sm" style={{ cursor: 'pointer' }}>
+                      <ImagePlus size={15} /> Après
+                      <input type="file" accept="image/*" hidden onChange={(e) => addPhoto(e, 'after')} disabled={busy} />
+                    </label>
+                  </div>
                 )}
               </div>
-              {ini.result_photos?.length ? (
-                <div className="photos">{ini.result_photos.map((p, i) => <img key={i} src={p} alt={`Résultat ${i + 1}`} />)}</div>
-              ) : (
-                <p className="page-sub">Partagez des photos après l’action pour montrer l’impact.</p>
+              {before[0] && after[0] && <BeforeAfter before={before[0]} after={after[0]} />}
+              {[['Avant', before, before[0] && after[0] ? 1 : 0], ['Après', after, before[0] && after[0] ? 1 : 0]].map(
+                ([label, list, skip]) =>
+                  list.length > skip && (
+                    <div key={label} className="photo-group">
+                      <h4>{label}</h4>
+                      <div className="photos">{list.slice(skip).map((p, i) => <img key={i} src={p} alt={`${label} ${i + 1}`} />)}</div>
+                    </div>
+                  ),
+              )}
+              {!before.length && !after.length && (
+                <p className="page-sub">Ajoutez une photo avant l’action, puis une après.</p>
               )}
             </section>
           )}

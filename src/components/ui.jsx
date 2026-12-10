@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Calendar, MapPin, Users, ShieldCheck, Sparkles, Sprout, HeartHandshake, BookOpen, Footprints, Flame, Award, Crown } from 'lucide-react'
+import { Calendar, MapPin, Users, ShieldCheck, Images, Sparkles, Sprout, HeartHandshake, BookOpen, Footprints, Flame, Award, Crown } from 'lucide-react'
 import { categoryOf, coverFor, fmtDate, STATUS, TRUST } from '../lib/constants'
 
 const CAT_ICONS = { Sparkles, Sprout, HeartHandshake, BookOpen, Users }
@@ -52,6 +52,9 @@ export function InitiativeCard({ ini }) {
       <div className="card-media">
         <img src={ini.image_url || coverFor(ini.category)} alt="" loading="lazy" />
         <CategoryChip category={ini.category} />
+        {ini.before_photos?.length > 0 && ini.result_photos?.length > 0 && (
+          <span className="chip chip-right"><Images size={13} /> Avant / Après</span>
+        )}
       </div>
       <div className="card-body">
         <h3 className="card-title">{ini.title}</h3>
@@ -61,8 +64,14 @@ export function InitiativeCard({ ini }) {
           <span><Calendar size={14} /> {fmtDate(ini.date)}</span>
         </div>
         <div className="card-foot">
-          <span className="meta"><span><Users size={14} /> {ini.participants_count}/{ini.max_participants}</span></span>
-          <span className="progress"><i style={{ width: `${pct}%` }} /></span>
+          {new Date(ini.date) < new Date() ? (
+            <span className="meta"><span><Users size={14} /> {ini.participants_count} participants · Terminée</span></span>
+          ) : (
+            <>
+              <span className="meta"><span><Users size={14} /> {ini.participants_count}/{ini.max_participants}</span></span>
+              <span className="progress"><i style={{ width: `${pct}%` }} /></span>
+            </>
+          )}
           {ini.organizer && <Trust level={ini.organizer.trust_level} />}
         </div>
       </div>
@@ -96,3 +105,21 @@ export function ToastProvider({ children }) {
   )
 }
 export const useToast = () => useContext(ToastCtx)
+
+// Drag (or use the keyboard) to compare the "before" and "after" photos.
+export function BeforeAfter({ before, after }) {
+  const [pos, setPos] = useState(50)
+  return (
+    <div className="ba" style={{ '--pos': `${pos}%` }}>
+      <img src={after} alt="Après" className="ba-img" />
+      <div className="ba-before"><img src={before} alt="Avant" className="ba-img" /></div>
+      <span className="ba-label ba-label-l">Avant</span>
+      <span className="ba-label ba-label-r">Après</span>
+      <div className="ba-handle" aria-hidden="true"><span /></div>
+      <input
+        type="range" min="0" max="100" value={pos} onChange={(e) => setPos(Number(e.target.value))}
+        aria-label="Comparer avant et après" className="ba-range"
+      />
+    </div>
+  )
+}

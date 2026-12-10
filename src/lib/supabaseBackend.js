@@ -53,8 +53,10 @@ export function createSupabaseBackend(url, anonKey) {
       }
     },
 
-    async listInitiatives({ search = '', category = '', limit } = {}) {
-      let q = sb.from('initiatives').select(INI).order('date', { ascending: true })
+    async listInitiatives({ search = '', category = '', limit, when = 'upcoming' } = {}) {
+      const now = new Date().toISOString()
+      let q = sb.from('initiatives').select(INI)
+      q = when === 'past' ? q.lt('date', now).order('date', { ascending: false }) : q.gte('date', now).order('date', { ascending: true })
       if (category) q = q.eq('category', category)
       if (search) q = q.or(`title.ilike.%${search}%,location.ilike.%${search}%`)
       if (limit) q = q.limit(limit)
@@ -67,11 +69,10 @@ export function createSupabaseBackend(url, anonKey) {
       const { data: u } = await sb.auth.getUser()
       return check(await sb.from('initiatives').insert({ ...input, organizer_id: u.user.id }).select().single())
     },
-    async addResultPhoto(id, url) {
+    async addPhoto(id, url, kind = 'after') {
+      const col = kind === 'before' ? 'before_photos' : 'result_photos'
       const ini = await this.getInitiative(id)
-      return check(
-        await sb.from('initiatives').update({ result_photos: [...(ini.result_photos ?? []), url] }).eq('id', id).select().single(),
-      )
+      return check(await sb.from('initiatives').update({ [col]: [...(ini[col] ?? []), url] }).eq('id', id).select().single())
     },
     async uploadImage(file) {
       const { data: u } = await sb.auth.getUser()

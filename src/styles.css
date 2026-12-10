@@ -346,3 +346,23 @@ textarea.input { height: auto; min-height: 110px; padding: 12px 14px; resize: ve
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Before / After ---------- */
+.chip-right { position: absolute; top: 12px; right: 12px; left: auto !important; color: var(--accent-2); }
+.ba { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); user-select: none; margin-top: 16px; }
+.ba-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba-label { position: absolute; top: 12px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; background: rgba(12, 13, 15, 0.72); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.12); pointer-events: none; }
+.ba-label-l { left: 12px; }
+.ba-label-r { right: 12px; color: var(--accent-2); }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.ba-handle span { position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--accent); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
+.ba-handle span::before, .ba-handle span::after { content: ''; position: absolute; top: 50%; width: 0; height: 0; margin-top: -5px; border: 5px solid transparent; }
+.ba-handle span::before { left: 7px; border-right-color: #17130b; }
+.ba-handle span::after { right: 7px; border-left-color: #17130b; }
+.ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.ba-range:focus-visible + .ba-handle, .ba:focus-within .ba-handle span { outline: 2px solid var(--text); outline-offset: 2px; }
+.photo-group h4 { font-family: var(--sans); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 20px 0 0; }
+.seg { display: inline-grid; grid-auto-flow: column; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
+.seg button { height: 34px; padding: 0 16px; border: 0; background: none; color: var(--muted); border-radius: 7px; cursor: pointer; font-size: 14px; }
+.seg button.active { background: var(--surface-2); color: var(--text); }

@@ -154,12 +154,14 @@ export function createDemoBackend() {
       })
     },
 
-    async listInitiatives({ search = '', category = '', limit } = {}) {
+    async listInitiatives({ search = '', category = '', limit, when = 'upcoming' } = {}) {
       const s = search.trim().toLowerCase()
+      const now = new Date().toISOString()
       let list = db.initiatives
+        .filter((i) => (when === 'past' ? i.date < now : i.date >= now))
         .filter((i) => !category || i.category === category)
         .filter((i) => !s || i.title.toLowerCase().includes(s) || i.location.toLowerCase().includes(s))
-        .sort((a, b) => a.date.localeCompare(b.date))
+        .sort((a, b) => (when === 'past' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)))
       if (limit) list = list.slice(0, limit)
       return wait(list.map(withOrganizer))
     },
@@ -174,11 +176,12 @@ export function createDemoBackend() {
       save()
       return wait(i)
     },
-    async addResultPhoto(id, url) {
+    async addPhoto(id, url, kind = 'after') {
       const me = requireUser()
       const i = db.initiatives.find((x) => x.id === id)
       if (i.organizer_id !== me) throw new Error('Action réservée à l’organisateur')
-      i.result_photos.push(url)
+      if (kind === 'before') (i.before_photos ||= []).push(url)
+      else i.result_photos.push(url)
       save()
       return wait(i)
     },
