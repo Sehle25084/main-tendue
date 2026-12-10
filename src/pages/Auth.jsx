@@ -6,7 +6,7 @@ export default function Auth() {
   const nav = useNavigate()
   const from = useLocation().state?.from || '/'
   const [tab, setTab] = useState('login')
-  const [form, setForm] = useState({ email: '', password: '', full_name: '', role: 'volunteer' })
+  const [form, setForm] = useState({ email: '', password: '', full_name: '' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
@@ -30,7 +30,7 @@ export default function Auth() {
     <div className="container page">
       <div className="auth">
         <h1>{tab === 'login' ? 'Bon retour' : 'Rejoindre Main Tendue'}</h1>
-        <p className="page-sub">{tab === 'login' ? 'Connectez-vous pour participer.' : 'Créez votre compte en quelques secondes.'}</p>
+        <p className="page-sub">{tab === 'login' ? 'Connectez-vous pour participer.' : 'Un seul compte pour participer et publier vos initiatives.'}</p>
 
         <div className="tabs">
           <button className={tab === 'login' ? 'active' : ''} onClick={() => setTab('login')}>Connexion</button>
@@ -39,19 +39,9 @@ export default function Auth() {
 
         <form className="form" onSubmit={submit}>
           {tab === 'signup' && (
-            <>
-              <label className="field"><span>Nom complet</span>
-                <input className="input" required value={form.full_name} onChange={set('full_name')} />
-              </label>
-              <div className="field"><span>Je suis</span>
-                <div className="choice">
-                  <label><input type="radio" name="role" value="volunteer" checked={form.role === 'volunteer'} onChange={set('role')} />
-                    <span><strong>Bénévole</strong><small>Je participe aux actions</small></span></label>
-                  <label><input type="radio" name="role" value="organizer" checked={form.role === 'organizer'} onChange={set('role')} />
-                    <span><strong>Organisateur</strong><small>Je publie des initiatives</small></span></label>
-                </div>
-              </div>
-            </>
+            <label className="field"><span>Nom complet</span>
+              <input className="input" required value={form.full_name} onChange={set('full_name')} />
+            </label>
           )}
           <label className="field"><span>E-mail</span>
             <input className="input" type="email" required autoComplete="email" value={form.email} onChange={set('email')} />
@@ -68,8 +58,8 @@ export default function Auth() {
         {isDemo && (
           <div className="demo-accounts">
             <p>Comptes de démonstration (mode démo uniquement)</p>
-            <button className="btn btn-block" disabled={busy} onClick={(e) => submit(e, { email: 'benevole@demo.mr', password: 'demo1234' })}>Entrer comme bénévole</button>
-            <button className="btn btn-block" disabled={busy} onClick={(e) => submit(e, { email: 'organisateur@demo.mr', password: 'demo1234' })}>Entrer comme organisateur</button>
+            <button className="btn btn-block" disabled={busy} onClick={(e) => submit(e, { email: 'benevole@demo.mr', password: 'demo1234' })}>Entrer comme participant</button>
+            <button className="btn btn-block" disabled={busy} onClick={(e) => submit(e, { email: 'organisateur@demo.mr', password: 'demo1234' })}>Entrer comme créateur d’initiatives</button>
           </div>
         )}
       </div>

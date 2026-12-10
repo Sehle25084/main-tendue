@@ -152,8 +152,8 @@ export default function InitiativeDetail() {
                   <Link to="/profil" className="link-more">Voir mes participations</Link>
                 </div>
               ) : (
-                <button className="btn btn-primary btn-lg btn-block" disabled={busy || full || past || profile?.role === 'organizer'} onClick={join}>
-                  {past ? 'Initiative terminée' : full ? 'Complet' : profile?.role === 'organizer' ? 'Réservé aux bénévoles' : ini.registration_mode === 'approval' ? 'Demander à participer' : 'Participer'}
+                <button className="btn btn-primary btn-lg btn-block" disabled={busy || full || past} onClick={join}>
+                  {past ? 'Initiative terminée' : full ? 'Complet' : ini.registration_mode === 'approval' ? 'Demander à participer' : 'Participer'}
                 </button>
               )}
               {!reg && !isOwner && !past && (

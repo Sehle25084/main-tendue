@@ -21,8 +21,8 @@ export function createSupabaseBackend(url, anonKey) {
       const { data } = sb.auth.onAuthStateChange((_e, session) => cb(session?.user ?? null))
       return () => data.subscription.unsubscribe()
     },
-    async signUp({ email, password, full_name, role }) {
-      const data = check(await sb.auth.signUp({ email, password, options: { data: { full_name, role } } }))
+    async signUp({ email, password, full_name }) {
+      const data = check(await sb.auth.signUp({ email, password, options: { data: { full_name } } }))
       if (!data.session) throw new Error('Compte créé. Confirmez votre e-mail puis connectez-vous.')
       return data.user
     },
@@ -43,12 +43,12 @@ export function createSupabaseBackend(url, anonKey) {
     async stats() {
       const [ini, vol, val] = await Promise.all([
         sb.from('initiatives').select('id', { count: 'exact', head: true }),
-        sb.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'volunteer'),
+        sb.from('profiles').select('id', { count: 'exact', head: true }),
         sb.from('profiles').select('validated_count'),
       ])
       return {
         initiatives: ini.count ?? 0,
-        volunteers: vol.count ?? 0,
+        members: vol.count ?? 0,
         validated: (val.data ?? []).reduce((s, p) => s + p.validated_count, 0),
       }
     },
@@ -125,7 +125,6 @@ export function createSupabaseBackend(url, anonKey) {
         await sb
           .from('profiles')
           .select('id, full_name, avatar_url, points, validated_count')
-          .eq('role', 'volunteer')
           .gt('points', 0)
           .order('points', { ascending: false })
           .limit(20),

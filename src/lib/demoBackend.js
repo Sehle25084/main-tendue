@@ -2,7 +2,7 @@
 // Used automatically when VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are not set.
 // All data here is example data and is clearly labelled as such in the UI.
 
-const KEY = 'maintendue-demo-v2'
+const KEY = 'maintendue-demo-v3'
 const SESSION = 'maintendue-demo-session'
 const POINTS = 50
 
@@ -27,9 +27,9 @@ function seed() {
     id, full_name, role, avatar_url: null, trust_level: 1, points: 0, validated_count: 0, created_at: now, ...extra,
   })
   const profiles = [
-    p('org-1', 'Association Nouakchott Verte', 'organizer', { trust_level: 3 }),
+    p('org-1', 'Association Nouakchott Verte', 'member', { trust_level: 3 }),
     p('org-2', 'Jeunes Solidaires de Nouadhibou', 'organizer', { trust_level: 2 }),
-    p('vol-demo', 'Bénévole Démo', 'volunteer'),
+    p('vol-demo', 'Membre Démo', 'volunteer'),
     p('vol-1', 'Aminetou M.', 'volunteer', { points: 250, validated_count: 5 }),
     p('vol-2', 'Sidi O.', 'volunteer', { points: 150, validated_count: 3 }),
     p('vol-3', 'Mariem B.', 'volunteer', { points: 50, validated_count: 1 }),
@@ -149,7 +149,7 @@ export function createDemoBackend() {
     async stats() {
       return wait({
         initiatives: db.initiatives.length,
-        volunteers: db.profiles.filter((p) => p.role === 'volunteer').length,
+        members: db.profiles.length,
         validated: db.profiles.reduce((s, p) => s + p.validated_count, 0),
       })
     },
@@ -169,7 +169,6 @@ export function createDemoBackend() {
     },
     async createInitiative(input) {
       const me = requireUser()
-      if (profile(me)?.role !== 'organizer') throw new Error('Réservé aux organisateurs')
       const i = { ...input, id: uid(), organizer_id: me, participants_count: 0, result_photos: [], created_at: new Date().toISOString() }
       db.initiatives.push(i)
       save()
@@ -279,7 +278,7 @@ export function createDemoBackend() {
     async leaderboard() {
       return wait(
         db.profiles
-          .filter((p) => p.role === 'volunteer' && p.points > 0)
+          .filter((p) => p.points > 0)
           .sort((a, b) => b.points - a.points)
           .slice(0, 20),
       )

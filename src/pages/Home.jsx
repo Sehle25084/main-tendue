@@ -11,7 +11,7 @@ export default function Home() {
   const [items, setItems] = useState(null)
 
   useEffect(() => {
-    api.stats().then(setStats).catch(() => setStats({ initiatives: 0, volunteers: 0, validated: 0 }))
+    api.stats().then(setStats).catch(() => setStats({ initiatives: 0, members: 0, validated: 0 }))
     api.listInitiatives({ limit: 6 }).then(setItems).catch(() => setItems([]))
   }, [])
 
@@ -24,7 +24,7 @@ export default function Home() {
           <p className="lead">Trouvez une initiative près de chez vous, participez, et faites grandir votre impact.</p>
           <div className="hero-actions">
             <Link to="/initiatives" className="btn btn-primary btn-lg">Découvrir les initiatives <ArrowRight size={18} /></Link>
-            {profile?.role === 'organizer' ? (
+            {profile ? (
               <Link to="/creer" className="btn btn-lg">Publier une initiative</Link>
             ) : !profile ? (
               <Link to="/connexion" className="btn btn-lg">Rejoindre la communauté</Link>
@@ -33,7 +33,7 @@ export default function Home() {
 
           <div className="stats">
             <div className="stat"><div className="stat-value">{stats?.initiatives ?? '–'}</div><div className="stat-label">Initiatives publiées</div></div>
-            <div className="stat"><div className="stat-value">{stats?.volunteers ?? '–'}</div><div className="stat-label">Bénévoles inscrits</div></div>
+            <div className="stat"><div className="stat-value">{stats?.members ?? '–'}</div><div className="stat-label">Membres inscrits</div></div>
             <div className="stat"><div className="stat-value">{stats?.validated ?? '–'}</div><div className="stat-label">Participations validées</div></div>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function Home() {
           ) : items.length ? (
             <div className="grid">{items.map((i) => <InitiativeCard key={i.id} ini={i} />)}</div>
           ) : (
-            <Empty title="Aucune initiative pour l’instant">Les organisateurs peuvent publier la première.</Empty>
+            <Empty title="Aucune initiative pour l’instant">Soyez le premier à en publier une.</Empty>
           )}
         </section>
 

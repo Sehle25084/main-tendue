@@ -29,7 +29,6 @@ export default function Profile() {
   if (!user) return <Navigate to="/connexion" state={{ from: '/profil' }} replace />
   if (!profile) return <div className="container page"><div className="skeleton" /></div>
 
-  const isOrg = profile.role === 'organizer'
 
   async function changeAvatar(e) {
     const f = e.target.files?.[0]
@@ -58,79 +57,73 @@ export default function Profile() {
         <div style={{ flex: 1 }}>
           <h1>{profile.full_name}</h1>
           <div className="meta" style={{ marginTop: 8 }}>
-            <span className="chip tone-muted">{isOrg ? 'Organisateur' : 'Bénévole'}</span>
-            {isOrg && <Trust level={profile.trust_level} />}
+            <span className="chip tone-muted">Membre</span>
+            <Trust level={profile.trust_level} />
           </div>
         </div>
         <button className="btn btn-ghost" onClick={logout}><LogOut size={16} /> Déconnexion</button>
       </div>
 
-      {isOrg ? (
-        <>
-          <div className="profile-stats">
-            <div className="kpi"><div className="kpi-value">{organized.length}</div><div className="kpi-label">Initiatives</div></div>
-            <div className="kpi"><div className="kpi-value">{organized.reduce((s, i) => s + i.participants_count, 0)}</div><div className="kpi-label">Participants</div></div>
-            <div className="kpi"><div className="kpi-value">{profile.trust_level}/3</div><div className="kpi-label">Confiance</div></div>
-          </div>
-          <div className="section-head"><h2>Mes initiatives</h2><Link to="/creer" className="btn btn-sm btn-primary">Créer</Link></div>
-          {organized.length ? (
+      <div className="profile-stats">
+        <div className="kpi"><div className="kpi-value">{profile.points}</div><div className="kpi-label">Points</div></div>
+        <div className="kpi"><div className="kpi-value">{regs.filter((r) => r.status !== 'rejected').length}</div><div className="kpi-label">Participations</div></div>
+        <div className="kpi"><div className="kpi-value">{organized.length}</div><div className="kpi-label">Initiatives créées</div></div>
+      </div>
+
+      <div className="two-col">
+        <section>
+          <div className="section-head"><h2 style={{ fontSize: 24 }}>Mes participations</h2></div>
+          {regs.length ? (
             <div className="panel" style={{ padding: '8px 20px' }}>
               <div className="list">
-                {organized.map((i) => (
-                  <Link key={i.id} to={`/initiatives/${i.id}`} className="list-item">
-                    <img className="thumb" src={i.image_url || coverFor(i.category)} alt="" />
-                    <div className="grow"><div className="name">{i.title}</div><div className="sub">{fmtDate(i.date)} · {i.location}</div></div>
-                    <span className="sub">{i.participants_count}/{i.max_participants}</span>
+                {regs.map((r) => r.initiative && (
+                  <Link key={r.id} to={`/initiatives/${r.initiative.id}`} className="list-item">
+                    <img className="thumb" src={r.initiative.image_url || coverFor(r.initiative.category)} alt="" />
+                    <div className="grow"><div className="name">{r.initiative.title}</div><div className="sub">{fmtDate(r.initiative.date)} · {r.initiative.location}</div></div>
+                    <StatusChip status={r.status} />
                   </Link>
                 ))}
               </div>
             </div>
-          ) : <Empty title="Aucune initiative" action={<Link to="/creer" className="btn btn-primary">Publier ma première initiative</Link>}>Lancez votre première action citoyenne.</Empty>}
-        </>
-      ) : (
-        <>
-          <div className="profile-stats">
-            <div className="kpi"><div className="kpi-value">{profile.points}</div><div className="kpi-label">Points</div></div>
-            <div className="kpi"><div className="kpi-value">{profile.validated_count}</div><div className="kpi-label">Validées</div></div>
-            <div className="kpi"><div className="kpi-value">{regs.filter((r) => r.status !== 'rejected').length}</div><div className="kpi-label">Participations</div></div>
-          </div>
-
-          <div className="two-col">
-            <section>
-              <div className="section-head"><h2 style={{ fontSize: 24 }}>Mes participations</h2></div>
-              {regs.length ? (
-                <div className="panel" style={{ padding: '8px 20px' }}>
-                  <div className="list">
-                    {regs.map((r) => r.initiative && (
-                      <Link key={r.id} to={`/initiatives/${r.initiative.id}`} className="list-item">
-                        <img className="thumb" src={r.initiative.image_url || coverFor(r.initiative.category)} alt="" />
-                        <div className="grow"><div className="name">{r.initiative.title}</div><div className="sub">{fmtDate(r.initiative.date)} · {r.initiative.location}</div></div>
-                        <StatusChip status={r.status} />
-                      </Link>
-                    ))}
-                  </div>
+          ) : <Empty title="Aucune participation" action={<Link to="/initiatives" className="btn btn-primary">Trouver une initiative</Link>}>Rejoignez votre première action.</Empty>}
+        </section>
+        <section>
+          <div className="section-head"><h2 style={{ fontSize: 24 }}>Badges</h2></div>
+          <div className="badges">
+            {badges.map((b) => {
+              const Icon = BADGE_ICONS[b.icon]
+              const on = earned.includes(b.id)
+              return (
+                <div key={b.id} className={`badge ${on ? 'earned' : ''}`} title={b.description}>
+                  <div className="badge-icon">{Icon && <Icon size={20} />}</div>
+                  <strong>{b.name}</strong>
+                  <small>{b.description}</small>
                 </div>
-              ) : <Empty title="Aucune participation" action={<Link to="/initiatives" className="btn btn-primary">Trouver une initiative</Link>}>Rejoignez votre première action.</Empty>}
-            </section>
-            <section>
-              <div className="section-head"><h2 style={{ fontSize: 24 }}>Badges</h2></div>
-              <div className="badges">
-                {badges.map((b) => {
-                  const Icon = BADGE_ICONS[b.icon]
-                  const on = earned.includes(b.id)
-                  return (
-                    <div key={b.id} className={`badge ${on ? 'earned' : ''}`} title={b.description}>
-                      <div className="badge-icon">{Icon && <Icon size={20} />}</div>
-                      <strong>{b.name}</strong>
-                      <small>{b.description}</small>
-                    </div>
-                  )
-                })}
-              </div>
-            </section>
+              )
+            })}
           </div>
-        </>
-      )}
+        </section>
+      </div>
+
+      <section className="section">
+        <div className="section-head">
+          <div><h2 style={{ fontSize: 24 }}>Mes initiatives</h2><p>Gérez les inscriptions et validez les participations.</p></div>
+          <Link to="/creer" className="btn btn-sm btn-primary">Créer</Link>
+        </div>
+        {organized.length ? (
+          <div className="panel" style={{ padding: '8px 20px' }}>
+            <div className="list">
+              {organized.map((i) => (
+                <Link key={i.id} to={`/initiatives/${i.id}`} className="list-item">
+                  <img className="thumb" src={i.image_url || coverFor(i.category)} alt="" />
+                  <div className="grow"><div className="name">{i.title}</div><div className="sub">{fmtDate(i.date)} · {i.location}</div></div>
+                  <span className="sub">{i.participants_count}/{i.max_participants}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : <Empty title="Aucune initiative créée" action={<Link to="/creer" className="btn">Lancer une initiative</Link>}>Vous pouvez aussi organiser vos propres actions.</Empty>}
+      </section>
     </div>
   )
 }

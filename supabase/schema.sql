@@ -202,8 +202,7 @@ drop policy if exists "initiatives read" on public.initiatives;
 create policy "initiatives read" on public.initiatives for select using (true);
 drop policy if exists "initiatives insert organizer" on public.initiatives;
 create policy "initiatives insert organizer" on public.initiatives for insert with check (
-  organizer_id = auth.uid()
-  and exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'organizer')
+  organizer_id = auth.uid()   -- any member can publish; they can also join others' initiatives
   and participants_count = 0
 );
 drop policy if exists "initiatives update own" on public.initiatives;

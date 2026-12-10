@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { ImagePlus } from 'lucide-react'
 import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { CATEGORIES } from '../lib/constants'
-import { Empty, useToast } from '../components/ui'
+import { useToast } from '../components/ui'
 
 export default function CreateInitiative() {
-  const { user, profile, ready } = useAuth()
+  const { user, ready } = useAuth()
   const nav = useNavigate()
   const toast = useToast()
   const [form, setForm] = useState({
@@ -21,8 +21,6 @@ export default function CreateInitiative() {
 
   if (!ready) return null
   if (!user) return <Navigate to="/connexion" state={{ from: '/creer' }} replace />
-  if (profile && profile.role !== 'organizer')
-    return <div className="container page"><Empty title="Espace organisateur">Seuls les comptes organisateurs peuvent publier une initiative.<br /><Link to="/initiatives" className="btn">Voir les initiatives</Link></Empty></div>
 
   function pick(e) {
     const f = e.target.files?.[0]
