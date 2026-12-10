@@ -2,7 +2,7 @@
 // Used automatically when VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are not set.
 // All data here is example data and is clearly labelled as such in the UI.
 
-const KEY = 'tatawu-demo-v1'
+const KEY = 'tatawu-demo-v2'
 const SESSION = 'tatawu-demo-session'
 const POINTS = 50
 
@@ -29,7 +29,6 @@ function seed() {
   const profiles = [
     p('org-1', 'Association Nouakchott Verte', 'organizer', { trust_level: 3 }),
     p('org-2', 'Jeunes Solidaires de Nouadhibou', 'organizer', { trust_level: 2 }),
-    p('org-demo', 'Organisateur Démo', 'organizer'),
     p('vol-demo', 'Bénévole Démo', 'volunteer'),
     p('vol-1', 'Aminetou M.', 'volunteer', { points: 250, validated_count: 5 }),
     p('vol-2', 'Sidi O.', 'volunteer', { points: 150, validated_count: 3 }),
@@ -37,7 +36,7 @@ function seed() {
   ]
   const users = [
     { email: 'benevole@demo.mr', password: 'demo1234', id: 'vol-demo' },
-    { email: 'organisateur@demo.mr', password: 'demo1234', id: 'org-demo' },
+    { email: 'organisateur@demo.mr', password: 'demo1234', id: 'org-1' },
   ]
   const ini = (id, organizer_id, title, category, location, date, max, mode, description, count = 0) => ({
     id, organizer_id, title, category, location, date, max_participants: max, registration_mode: mode,
