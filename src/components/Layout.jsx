@@ -32,7 +32,7 @@ export default function Layout() {
               <Link to="/profil" className="nav-user">
                 <Avatar profile={profile} />
                 <span className="nav-name">{profile.full_name}</span>
-                <span className="nav-points">{profile.points} pts</span>
+                {!isOrg && <span className="nav-points">{profile.points} pts</span>}
               </Link>
             ) : (
               <Link to="/connexion" className="btn btn-sm">Se connecter</Link>
