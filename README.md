@@ -1,6 +1,6 @@
-# Tatawu — Plateforme citoyenne de bénévolat en Mauritanie
+# Main Tendue — Plateforme citoyenne de bénévolat en Mauritanie
 
-Tatawu met en relation des **organisateurs** d'initiatives citoyennes (nettoyage, plantation, solidarité…) et des **bénévoles** qui veulent agir près de chez eux.
+Main Tendue met en relation des **organisateurs** d'initiatives citoyennes (nettoyage, plantation, solidarité…) et des **bénévoles** qui veulent agir près de chez eux.
 
 **Stack :** React + Vite · Supabase (Auth, Postgres, RLS, Storage)
 

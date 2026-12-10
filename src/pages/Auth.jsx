@@ -29,7 +29,7 @@ export default function Auth() {
   return (
     <div className="container page">
       <div className="auth">
-        <h1>{tab === 'login' ? 'Bon retour' : 'Rejoindre Tatawu'}</h1>
+        <h1>{tab === 'login' ? 'Bon retour' : 'Rejoindre Main Tendue'}</h1>
         <p className="page-sub">{tab === 'login' ? 'Connectez-vous pour participer.' : 'Créez votre compte en quelques secondes.'}</p>
 
         <div className="tabs">

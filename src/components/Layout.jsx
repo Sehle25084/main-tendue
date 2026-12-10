@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
-import { Home, Compass, Trophy, User, Plus } from 'lucide-react'
+import { Home, Compass, Trophy, User, Plus, HandHeart } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { api, isDemo } from '../lib/api'
 import { Avatar } from './ui'
@@ -18,7 +18,7 @@ export default function Layout() {
       )}
       <header className="nav">
         <div className="container nav-inner">
-          <Link to="/" className="brand"><span className="brand-mark" /> Tatawu</Link>
+          <Link to="/" className="brand"><HandHeart size={24} className="brand-icon" /> Main Tendue</Link>
           <nav className="nav-links">
             <NavLink to="/" end>Accueil</NavLink>
             <NavLink to="/initiatives">Initiatives</NavLink>
@@ -45,7 +45,7 @@ export default function Layout() {
 
       <footer className="footer">
         <div className="container">
-          <span>Tatawu · L’engagement citoyen en Mauritanie</span>
+          <span>Main Tendue · L’engagement citoyen en Mauritanie</span>
           <span>Propulsé par Supabase</span>
         </div>
       </footer>

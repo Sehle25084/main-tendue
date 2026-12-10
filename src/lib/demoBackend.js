@@ -2,8 +2,8 @@
 // Used automatically when VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are not set.
 // All data here is example data and is clearly labelled as such in the UI.
 
-const KEY = 'tatawu-demo-v2'
-const SESSION = 'tatawu-demo-session'
+const KEY = 'maintendue-demo-v2'
+const SESSION = 'maintendue-demo-session'
 const POINTS = 50
 
 const BADGES = [

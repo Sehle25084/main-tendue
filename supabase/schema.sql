@@ -1,5 +1,5 @@
 -- =====================================================================
--- Tatawu — Supabase schema
+-- Main Tendue — Supabase schema
 -- Run this whole file once in the Supabase SQL Editor.
 -- =====================================================================
 
@@ -173,6 +173,13 @@ begin
 
   raise exception 'Action impossible pour ce statut';
 end $$;
+
+-- ---------- Table privileges (RLS below decides which rows) -------------
+
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles, public.initiatives, public.badges, public.user_badges to anon, authenticated;
+grant select on public.registrations to authenticated;
+grant insert, delete on public.initiatives to authenticated;
 
 -- ---------- Row Level Security ----------------------------------------
 

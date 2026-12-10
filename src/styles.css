@@ -65,8 +65,7 @@ p { margin: 0; }
 }
 .nav-inner { display: flex; align-items: center; gap: 28px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 21px; font-weight: 500; }
-.brand-mark { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid var(--accent); display: grid; place-items: center; }
-.brand-mark::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.brand-icon { color: var(--accent); }
 .nav-links { display: flex; gap: 4px; }
 .nav-links a { padding: 7px 12px; border-radius: 8px; color: var(--muted); font-size: 14px; transition: color 0.2s, background 0.2s; }
 .nav-links a:hover { color: var(--text); }
