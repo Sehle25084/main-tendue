@@ -24,6 +24,12 @@ Ouvrir http://localhost:5173
   4. (Facultatif pour la démo) Authentication → Providers → Email : désactiver « Confirm email » pour se connecter dès l'inscription.
   5. Relancer `npm run dev`. Le bandeau démo disparaît.
 
+## Déploiement (Vercel)
+
+1. Importer le dépôt GitHub dans Vercel (préréglage **Vite** ; `vercel.json` gère les routes de l’application).
+2. Ajouter deux variables d’environnement : `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY` (clé publique *anon* uniquement, jamais `service_role`).
+3. Chaque push sur `main` redéploie automatiquement le site.
+
 ## Parcours à tester (jury)
 
 1. Accueil → **Découvrir les initiatives** → choisir une initiative
